@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moana Pearls - Tahitian Luxury</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Didot', 'Bodoni MT', 'Garamond', serif;
+            background-color: #ffffff;
+            color: #2a2a2a;
+            line-height: 1.8;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 2rem 3rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #2a2a2a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #2a2a2a;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: opacity 0.3s;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%231a2332" width="1200" height="800"/><circle cx="600" cy="400" r="300" fill="%23334455" opacity="0.3"/><circle cx="300" cy="300" r="180" fill="%232a3544" opacity="0.4"/><circle cx="900" cy="500" r="220" fill="%23445566" opacity="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .welcome-text {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background-color: white;
+            margin: 1.5rem auto;
+            opacity: 0.6;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            letter-spacing: 3px;
+            line-height: 1.4;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.9rem 2.5rem;
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.4s;
+            font-weight: 300;
+        }
+
+        .cta-button:hover {
+            background-color: white;
+            color: #2a2a2a;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: white;
+            opacity: 0.5;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+
+        /* Statement Section */
+        .statement {
+            padding: 8rem 2rem;
+            text-align: center;
+            background-color: #fafafa;
+        }
+
+        .statement-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .statement h2 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            line-height: 1.7;
+            color: #2a2a2a;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+        }
+
+        .statement p {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 2;
+            font-style: italic;
+        }
+
+        /* Collection Grid */
+        .collection {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 300;
+            margin-bottom: 4rem;
+            color: #2a2a2a;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 0;
+        }
+
+        .product-card {
+            background: white;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 600px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+            position: relative;
+        }
+
+        .product-card:nth-child(1) .product-image {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%232a3544" width="800" height="600"/><circle cx="400" cy="300" r="120" fill="%23f5f5f5" opacity="0.9"/><circle cx="400" cy="300" r="100" fill="%23334455"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-card:nth-child(2) .product-image {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%23445566" width="800" height="600"/><circle cx="350" cy="280" r="90" fill="%23e8e8e8" opacity="0.85"/><circle cx="450" cy="320" r="95" fill="%23dadada" opacity="0.9"/><circle cx="350" cy="280" r="75" fill="%233a4a5a"/><circle cx="450" cy="320" r="80" fill="%232f3f4f"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-card:nth-child(3) .product-image {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%231a2332" width="800" height="600"/><ellipse cx="400" cy="300" rx="250" ry="40" fill="%23e0e0e0" opacity="0.8"/><circle cx="300" cy="300" r="45" fill="%23d5d5d5" opacity="0.9"/><circle cx="350" cy="300" r="50" fill="%23e8e8e8" opacity="0.95"/><circle cx="400" cy="300" r="48" fill="%23dadada" opacity="0.9"/><circle cx="450" cy="300" r="52" fill="%23e5e5e5" opacity="0.92"/><circle cx="500" cy="300" r="47" fill="%23d8d8d8" opacity="0.88"/><circle cx="300" cy="300" r="35" fill="%232a3544"/><circle cx="350" cy="300" r="38" fill="%23334455"/><circle cx="400" cy="300" r="36" fill="%232f3f4f"/><circle cx="450" cy="300" r="40" fill="%233a4a5a"/><circle cx="500" cy="300" r="37" fill="%23293544"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 3rem 2rem 2rem;
+            color: white;
+            transform: translateY(0);
+            transition: transform 0.4s;
+        }
+
+        .product-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .product-info p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+
+
+        /* About Section */
+        .about {
+            background-color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-label {
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            letter-spacing: 1px;
+            color: #2a2a2a;
+            line-height: 1.5;
+        }
+
+        .about p {
+            font-size: 1.05rem;
+            line-height: 2;
+            margin-bottom: 1.8rem;
+            font-weight: 300;
+            color: #555;
+        }
+
+        /* Feature Section */
+        .features {
+            background-color: #fafafa;
+            padding: 6rem 2rem;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 4rem;
+            text-align: center;
+        }
+
+        .feature {
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .feature h3 {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            color: #2a2a2a;
+        }
+
+        .feature p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #666;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        footer {
+            background-color: white;
+            color: #2a2a2a;
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: #2a2a2a;
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 2rem;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { gap: 1.5rem; }
+            .product-grid { grid-template-columns: 1fr; }
+            .statement h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MOANA</div>
+            <ul class="nav-links">
+                <li><a href="#collections">Designs</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="welcome-text">Welcome</div>
+            <div class="divider"></div>
+            <h1>A delicate yet strong balance of<br>nature's greatest treasures</h1>
+            <p>Tahitian pearls set in timeless designs. Simple, elegant, classic, bold. Each piece tells a story of the ocean's depth and the artisan's devotion.</p>
+            <a href="#collections" class="cta-button">View Our Designs</a>
+        </div>
+        <div class="scroll-indicator">▽</div>
+    </section>
+
+    <section class="statement">
+        <div class="statement-content">
+            <h2>Where earth meets sea, elegance is born</h2>
+            <p>A love affair with nature never looked so good.</p>
+        </div>
+    </section>
+
+    <section class="collection" id="collections">
+        <h2 class="section-title">Featured Designs</h2>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-overlay">
+                        <div class="product-info">
+                            <h3>Midnight</h3>
+                            <p>Single 13mm Tahitian pearl on hand-rolled leather</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-overlay">
+                        <div class="product-info">
+                            <h3>Ocean Duet</h3>
+                            <p>Double pearl design with peacock overtones</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-overlay">
+                        <div class="product-info">
+                            <h3>Pacific Strand</h3>
+                            <p>Graduated baroque pearls, each one unique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-label">Our Philosophy</div>
+            <h2>Crafted by nature, perfected by hand</h2>
+            <p>
+                Each Tahitian pearl in our collection is carefully selected from the pristine lagoons of French Polynesia. 
+                These rare gems form over years within the Pinctada margaritifera oyster, developing their distinctive colors 
+                and lustrous beauty in harmony with the ocean.
+            </p>
+            <p>
+                Our artisans honor this natural process, creating pieces that let each pearl's individual character shine. 
+                The result is jewelry that feels both ancient and contemporary—timeless pieces that connect you to 
+                the raw beauty of the Pacific.
+            </p>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">◯</div>
+                <h3>Authenticity</h3>
+                <p>Every pearl certified genuine, sourced directly from Tahitian pearl farms</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✦</div>
+                <h3>Craftsmanship</h3>
+                <p>Hand-selected and individually set by master artisans</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⟡</div>
+                <h3>Sustainability</h3>
+                <p>Supporting ethical pearl farming and ocean conservation</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">MOANA</div>
+            <div class="footer-links">
+                <a href="#care">Care Guide</a>
+                <a href="#shipping">Shipping</a>
+                <a href="#custom">Custom Orders</a>
+                <a href="#about">Our Story</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="copyright">
+                © 2026 Moana Pearls · Tahiti
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
